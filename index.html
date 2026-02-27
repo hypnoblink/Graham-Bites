@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graham Bites | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+    <div class="logo">GRAHAM<span>BITES</span></div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="order.html">Orders</a></li>
+        <li><a href="about.html">About</a></li> <li><a href="contact.html">Contact</a></li>
+        <li class="cart-icon-container" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </li>
+    </ul>
+</nav>
+
+    <header class="hero">
+        <h1>Bite into <span class="highlight">Happiness.</span></h1>
+        <p>Premium Graham sandwiches crafted for the ultimate sweet tooth.</p>
+        <a href="#menu" class="cta-btn">View Menu</a>
+    </header>
+
+    <section class="products" id="menu">
+        <h2>Explore Our Flavors</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <div class="img-container"><img src="images/The OG classic.jpg" alt="Classic"></div>
+                <h3>The OG Classic</h3>
+                <p>₱50.00</p>
+                <button class="cta-btn" onclick="addToCart('The OG Classic', 50)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="img-container"><img src="images/Midnight Choco.jpg" alt="Choco"></div>
+                <h3>Midnight Choco</h3>
+                <p>₱55.00</p>
+                <button class="cta-btn" onclick="addToCart('Midnight Choco', 55)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500" alt="Mango"></div>
+                <h3>Mango Dream</h3>
+                <p>₱60.00</p>
+                <button class="cta-btn" onclick="addToCart('Mango Dream', 60)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=500" alt="Matcha"></div>
+                <h3>Zen Matcha</h3>
+                <p>₱60.00</p>
+                <button class="cta-btn" onclick="addToCart('Zen Matcha', 60)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500" alt="Strawberry"></div>
+                <h3>Berry Rush</h3>
+                <p>₱65.00</p>
+                <button class="cta-btn" onclick="addToCart('Berry Rush', 65)">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <div class="img-container"><img src="images/Ube Velvet.jpg" alt="Ube"></div>
+                <h3>Ube Velvet</h3>
+                <p>₱60.00</p>
+                <button class="cta-btn" onclick="addToCart('Ube Velvet', 60)">Add to Cart</button>
+            </div>
+
+
+               
+              
+            <div class="card limited-edition">
+              <div class="img-container">
+        <span class="badge">Coming Soon</span>
+        <img src="images/Salted Caramel Peak.jpg" alt="Special Graham">
+    </div>
+    <h3>Salted Caramel Peak</h3>
+    <p>Upcoming...</p>
+    <button class="cta-btn disabled" disabled>Soon</button>
+</div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+<section class="reviews">
+    <h2>What Our Biters Say</h2>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"The Mango Dream is literally heaven in a bite. Perfectly chilled and not too sweet!"</p>
+            <div class="reviewer-info">
+                <strong>- Maria C.</strong>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p>"Ordered a box of 12 for a party and they were gone in minutes. Best graham treats in town."</p>
+            <div class="reviewer-info">
+                <strong>- James L.</strong>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p>"Ube Velvet is a game changer. Super creamy and the crunch is just right."</p>
+            <div class="reviewer-info">
+                <strong>- Sofia R.</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div id="cart-items-container">
+            <p class="empty-msg">Your cart is empty!</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price">Total: ₱<span id="cart-total">0</span></div>
+            <button class="cta-btn checkout-btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+    <div id="overlay" onclick="toggleCart()"></div>
+
+    <a href="javascript:void(0)" class="floating-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-basket"></i>
+        <span>View Cart</span>
+    </a>
+
+
+
+
+
+<div id="order-modal" class="modal">
+    <div class="modal-content">
+        <h2>Order Confirmed! 🥳</h2>
+        <div id="receipt-details">
+            </div>
+        <hr>
+        <div id="receipt-total"></div>
+        <button class="cta-btn" onclick="closeModal()">Order more!</button>
+    </div>
+</div>
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

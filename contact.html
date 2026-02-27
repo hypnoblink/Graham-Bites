@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Graham Bites | Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+
+
+<nav>
+    <div class="logo">GRAHAM<span>BITES</span></div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="order.html">Orders</a></li>
+        <li><a href="about.html">About</a></li> <li><a href="contact.html">Contact</a></li>
+        <li class="cart-icon-container" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </li>
+    </ul>
+</nav>
+
+
+
+    <section class="container">
+        <h1>Get in Touch</h1>
+        <p>Questions? Catering? Just want to say hi?</p>
+        
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5"></textarea>
+            <button type="submit" class="cta-btn">Send Message</button>
+        </form>
+
+        <div class="social-section">
+            <h3>Follow the Crunch</h3>
+            <p>Check us out on our socials for daily promos!</p>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/" class="icon facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="icon instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="icon youtube"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="icon tiktok"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </section>
+
+<a href="order.html" class="floating-btn">
+    <i class="fas fa-shopping-basket"></i>
+    <span>Order Now</span>
+</a>
+
+<div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Treats</h2>
+        <button onclick="toggleCart()" class="close-cart">&times;</button>
+    </div>
+    
+    <div id="cart-items-container">
+        <p class="empty-msg">Your cart is empty!</p>
+    </div>
+
+    <div class="cart-footer">
+        <div class="total-price">Total: ₱<span id="cart-total">0</span></div>
+        <button class="cta-btn checkout-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+</div>
+<div id="overlay" onclick="toggleCart()"></div>
+
+
+
+<div id="order-modal" class="modal">
+        <div class="modal-content">
+            <h2>Order Confirmed! 🥳</h2>
+            <div id="receipt-details"></div>
+            <hr>
+            <div id="receipt-total"></div>
+            <button class="cta-btn" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

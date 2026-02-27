@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graham Bites | Our Story</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">GRAHAM<span>BITES</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="cart-icon-container" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </li>
+        </ul>
+    </nav>
+
+
+
+
+    <section class="about-hero">
+        <h1>More Than Just a <span class="highlight">Bite.</span></h1>
+        <p>It’s a handcrafted experience of crunch and cream.</p>
+    </section>
+
+    <section class="about-content">
+        <div class="about-flex">
+            <div class="about-image">
+                <img src="images/Honey Crackers.jpg" alt="Our Story">
+            </div>
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>Graham Bites started with a simple craving and a kitchen full of honey crackers. We wanted to reinvent the classic graham float into something portable, snackable, and undeniably cool.</p>
+                <p>Every bite is made to order, ensuring that signature crunch stays perfect against our signature velvety fillings.</p>
+                
+                <div class="values">
+                    <div class="value-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Made with Love</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-leaf"></i>
+                        <span>Fresh Ingredients</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+<a href="order.html" class="floating-btn">
+    <i class="fas fa-shopping-basket"></i>
+    <span>Order Now</span>
+</a>
+
+<div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Treats</h2>
+        <button onclick="toggleCart()" class="close-cart">&times;</button>
+    </div>
+    
+    <div id="cart-items-container">
+        <p class="empty-msg">Your cart is empty!</p>
+    </div>
+
+    <div class="cart-footer">
+        <div class="total-price">Total: ₱<span id="cart-total">0</span></div>
+        <button class="cta-btn checkout-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+</div>
+<div id="overlay" onclick="toggleCart()"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="order-modal" class="modal">
+        <div class="modal-content">
+            <h2>Order Confirmed! 🥳</h2>
+            <div id="receipt-details"></div>
+            <hr>
+            <div id="receipt-total"></div>
+            <button class="cta-btn" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

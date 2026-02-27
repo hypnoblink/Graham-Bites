@@ -1,0 +1,74 @@
+let cart = [];
+const pricePerBite = 50; // Set your price here
+
+function toggleCart() {
+    document.getElementById('cart-sidebar').classList.toggle('open');
+    document.getElementById('overlay').style.display = 
+        document.getElementById('cart-sidebar').classList.contains('open') ? 'block' : 'none';
+}
+
+// Function to add item (Call this from your "Add to Cart" buttons)
+function addToCart(flavor) {
+    const existingItem = cart.find(item => item.name === flavor);
+    
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({ name: flavor, quantity: 1 });
+    }
+    updateCartUI();
+    if(!document.getElementById('cart-sidebar').classList.contains('open')) toggleCart();
+}
+
+function updateQuantity(name, delta) {
+    const item = cart.find(i => i.name === name);
+    if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+            cart = cart.filter(i => i.name !== name);
+        }
+    }
+    updateCartUI();
+}
+
+function updateCartUI() {
+    const container = document.getElementById('cart-items-container');
+    const countLabel = document.getElementById('cart-count');
+    const totalLabel = document.getElementById('cart-total');
+    
+    container.innerHTML = '';
+    let total = 0;
+    let itemsCount = 0;
+
+    cart.forEach(item => {
+        total += item.quantity * pricePerBite;
+        itemsCount += item.quantity;
+        
+        container.innerHTML += `
+            <div class="cart-item">
+                <div class="item-info">
+                    <h4>${item.name}</h4>
+                    <p>₱${pricePerBite * item.quantity}</p>
+                </div>
+                <div class="item-controls">
+                    <button onclick="updateQuantity('${item.name}', -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="updateQuantity('${item.name}', 1)">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    if (cart.length === 0) container.innerHTML = '<p class="empty-msg">Your cart is empty!</p>';
+    
+    countLabel.innerText = itemsCount;
+    totalLabel.innerText = total;
+}
+
+function placeOrder() {
+    if (cart.length === 0) return alert("Your cart is empty!");
+    alert("Order Received! Thank you for choosing Graham Bites.");
+    cart = [];
+    updateCartUI();
+    toggleCart();
+}
